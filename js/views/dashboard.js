@@ -48,7 +48,7 @@ window.ReSkill.views = window.ReSkill.views || {};
     if (!role) {
       return `
         <div class="next-step">
-          <div class="row__content"><h2>Where do you want to go?</h2><p>Choose the work you want, and we will suggest the next course.</p></div>
+          <div class="row__content"><h2>Where do you want to go?</h2><p>Choose the work you want, and we will suggest the next course. <a href="#/job-test">Not sure? Take a short test</a></p></div>
           <a class="button button--accent" href="#/">Plan my route</a>
         </div>`;
     }
@@ -253,7 +253,7 @@ window.ReSkill.views = window.ReSkill.views || {};
   function resetData() {
     app.ui.confirmAction({
       title: 'Delete your progress?',
-      text: 'Your skills, progress, certificates, bookings and applications will be permanently deleted. Your account stays.',
+      text: 'Your skills, progress, certificates, CV, bookings and applications will be permanently deleted. Your account stays.',
       acceptLabel: 'Delete progress',
       onConfirm() {
         app.store.resetUser(app.store.getUserId());

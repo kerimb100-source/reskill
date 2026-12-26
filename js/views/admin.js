@@ -130,7 +130,7 @@ window.ReSkill.views = window.ReSkill.views || {};
       },
       reset: {
         title: 'Reset the progress?',
-        text: `All courses, certificates, bookings and applications of ${name} will be permanently deleted. The account stays.`,
+        text: `All courses, certificates, bookings, the CV and applications of ${name} will be permanently deleted. The account stays.`,
         acceptLabel: 'Reset progress',
         onConfirm() {
           app.store.resetUser(account.id);
