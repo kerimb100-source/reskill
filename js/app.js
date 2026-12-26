@@ -1,7 +1,7 @@
 /**
  * APP: the starting point. It is loaded last and connects all other files.
  *
- * Order: data -> lang -> store -> i18n -> utils -> accounts -> assistant -> support -> progress -> validation -> ui -> views -> router -> app
+ * Order: data -> lang -> store -> i18n -> utils -> accounts -> assistant -> support -> progress -> career -> validation -> ui -> views -> router -> app
  */
 (function (app) {
   'use strict';
@@ -26,7 +26,7 @@
     });
 
     // "storage" fires when ANOTHER tab changes localStorage: load the new data.
-    // An open dialog, lesson, project or exam is left alone so the user does not lose typed text.
+    // An open dialog, lesson, project, exam, test or CV is left alone so the user does not lose typed text.
     window.addEventListener('storage', (event) => {
       // Someone logged in or out, or the accounts changed: start again as the right person.
       if ([null, app.store.SESSION_KEY, app.store.ACCOUNTS_KEY, app.store.LANGUAGE_KEY].includes(event.key)) {
@@ -36,7 +36,7 @@
       if (event.key === app.store.QUESTIONS_KEY) app.ui.renderAccountMenu();
       if (event.key !== app.store.getUserKey(app.store.getUserId())) return;
       app.store.reload();
-      if (!document.querySelector('dialog[open], #exam-form, #project-form, .practice')) app.router.renderCurrentPage();
+      if (!document.querySelector('dialog[open], #exam-form, #project-form, #job-test-form, .practice, [data-view="cv"]:not([hidden])')) app.router.renderCurrentPage();
     });
 
     app.router.init();

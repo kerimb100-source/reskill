@@ -70,6 +70,8 @@ window.ReSkill = window.ReSkill || {};
       savedJobs: [],    // [jobId]
       applications: [], // [{ id, jobId, name, email, phone, message, sentAt }]
       helpSteps: [],    // [stepId], ticked first steps on the Help page
+      jobTest: [],      // the chosen option for every question of the job test
+      cv: {},           // what the user changed on the CV, see getCv in career.js
       lastActiveAt: ''  // when this user last changed something
     };
   }

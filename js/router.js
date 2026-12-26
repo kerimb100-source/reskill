@@ -20,7 +20,7 @@ window.ReSkill = window.ReSkill || {};
     if (!page) return 'home';
     if (page === 'courses') return id ? 'course' : 'courses';
     const pages = {
-      mentors: 'mentors', jobs: 'jobs', help: 'help', progress: 'dashboard', certificate: 'certificate',
+      mentors: 'mentors', jobs: 'jobs', help: 'help', progress: 'dashboard', certificate: 'certificate', cv: 'cv', 'job-test': 'jobTest',
       login: 'login', register: 'register', admin: 'admin'
     };
     return pages[page];
@@ -32,7 +32,7 @@ window.ReSkill = window.ReSkill || {};
    */
   function checkAccess(viewName, parts) {
     const { hasAccounts, isLoggedIn, isAdmin } = app.accounts;
-    const isPublic = [undefined, 'home', 'courses', 'help', 'login', 'register'].includes(viewName)
+    const isPublic = [undefined, 'home', 'courses', 'help', 'jobTest', 'login', 'register'].includes(viewName)
       || (viewName === 'course' && parts.length < 3); // the overview, but not the lessons
 
     if (viewName === 'admin' && isLoggedIn() && !isAdmin()) return 'no-access';
