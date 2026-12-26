@@ -285,6 +285,7 @@ button.site-nav__link {
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
+  font-size: max(1rem, 1em); /* an iPhone zooms the page when the text in a field is smaller than 16px */
   transition: border-color var(--transition);
 }
 
