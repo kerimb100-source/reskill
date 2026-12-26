@@ -1,0 +1,33 @@
+/* The test page. Colors and fonts come from css/base.css. */
+
+.tests {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.tests h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.tests ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tests li {
+  padding: 0.375rem 0.75rem;
+  border-left: 4px solid #0b7a4b;
+}
+
+.tests li.is-failed {
+  border-left-color: #a61b1b;
+  background: #fdeaea;
+}
+
+.tests__summary {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
