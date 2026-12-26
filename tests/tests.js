@@ -6,7 +6,7 @@
   'use strict';
 
   const { group, test, equal, runAll } = window.testTools;
-  const { progress, accounts, support, assistant, store, formulas, utils, checks } = app;
+  const { progress, career, accounts, support, assistant, store, formulas, utils, checks } = app;
   const { rules } = app.validation;
 
   const excel = utils.findById(app.data.courses, 'excel');
@@ -68,6 +68,84 @@
     progress.startCourse('excel');
     takeExam(excel, progress.getExamSize(excel));
     equal(progress.getOwnedSkills().has('excel'), true);
+  });
+
+  // ---------- Job test and CV ----------
+
+  group('Job test');
+
+  test('In every question, each role belongs to exactly one answer', () => {
+    const roleIds = app.data.roles.map(({ id }) => id).sort();
+    const wrong = app.data.jobTest.filter(({ options }) => (
+      JSON.stringify(options.flatMap(({ roles }) => roles).sort()) !== JSON.stringify(roleIds)
+    ));
+    equal(wrong.map(({ question }) => question), []);
+  });
+
+  test('Someone who always chooses the answers of one role gets that role', () => {
+    const results = app.data.roles.map(({ id }) => {
+      const answers = app.data.jobTest.map(({ options }) => options.findIndex(({ roles }) => roles.includes(id)));
+      const [first, second] = career.getJobMatches(answers);
+      return first.role.id === id && first.reasons.length === answers.length && second.reasons.length < answers.length;
+    });
+    equal(results.every(Boolean), true);
+  });
+
+  test('If two roles fit equally, the one with more owned skills comes first', () => {
+    const getOrder = () => career.getJobMatches([]).map(({ role }) => role.id); // no answers: all roles are equal
+    equal(getOrder()[0], 'support');
+    ['accuracy', 'organization', 'bookkeeping'].forEach((skillId) => progress.setSkill(skillId, true));
+    equal(getOrder()[0], 'bookkeeping');
+  });
+
+  test('The chosen job becomes the goal of the route planner', () => {
+    career.chooseRole('web');
+    store.reload();
+    equal(store.getState().route.to, 'web');
+  });
+
+  group('CV');
+
+  test('The CV starts with the name, email and goal that the app already knows', async () => {
+    await register('admin');
+    career.chooseRole('web');
+    const { name, email, goal } = career.getCv();
+    equal([name, email, goal], ['admin Example', 'admin@example.com', utils.findById(app.data.roles, 'web').label]);
+  });
+
+  test('Changes stay after a refresh, and an empty field stays empty', async () => {
+    await register('admin');
+    career.saveCv({ email: '', phone: '061 123 456' });
+    store.reload();
+    const { name, email, phone } = career.getCv();
+    equal([name, email, phone], ['admin Example', '', '061 123 456']);
+  });
+
+  test('Owned skills and completed courses are on the CV, but the user can leave them out', () => {
+    progress.setSkill('accuracy', true);
+    progress.setSkill('cv', true); // the skill of writing a CV is never on the CV
+    takeExam(excel, 8);
+    const getKeys = ({ skills, courses }) => [...skills, ...courses].map(({ key }) => key);
+    equal(getKeys(career.buildCv()), ['skill-accuracy', 'skill-excel', 'course-excel']);
+    career.saveCv({ hidden: ['skill-accuracy', 'course-excel'] });
+    equal(getKeys(career.buildCv()), ['skill-excel']);
+  });
+
+  test('Empty entries and empty lines are not on the CV', () => {
+    const empty = { title: '', place: ' ', years: '', tasks: '' };
+    career.saveCv({ jobs: [empty, { ...empty, title: 'Waiter', tasks: 'Served guests\n\n  Trained new people ' }] });
+    equal(career.buildCv().jobs, [{ title: 'Waiter', place: ' ', years: '', tasks: ['Served guests', 'Trained new people'] }]);
+  });
+
+  test('Every user has a separate CV, and deleting the progress deletes it', async () => {
+    await registerAdminAndUser();
+    career.saveCv({ city: 'Sarajevo' });
+    await logIn('admin');
+    equal(career.getCv().city, '');
+    await logIn('user');
+    equal(career.getCv().city, 'Sarajevo');
+    store.resetUser(store.getUserId());
+    equal(career.getCv().city, '');
   });
 
   // ---------- Lessons, projects and exams ----------
