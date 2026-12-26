@@ -32,6 +32,7 @@
   <script src="js/data/question-bank.js" defer></script>
   <script src="js/data/people-and-jobs.js" defer></script>
   <script src="js/data/help.js" defer></script>
+  <script src="js/data/job-test.js" defer></script>
   <!-- i18n.js translates the data above, so it comes before everything that shows it. -->
   <script src="js/lang/bs.js" defer></script>
   <script src="js/lang/tr.js" defer></script>
@@ -42,6 +43,7 @@
   <script src="js/assistant.js" defer></script>
   <script src="js/support.js" defer></script>
   <script src="js/progress.js" defer></script>
+  <script src="js/career.js" defer></script>
   <script src="js/practice/formulas.js" defer></script>
   <script src="js/practice/tools.js" defer></script>
   <script src="js/practice/life-tools.js" defer></script>
@@ -59,6 +61,8 @@
   <script src="js/views/help.js" defer></script>
   <script src="js/views/dashboard.js" defer></script>
   <script src="js/views/certificate.js" defer></script>
+  <script src="js/views/job-test.js" defer></script>
+  <script src="js/views/cv.js" defer></script>
   <script src="js/views/login.js" defer></script>
   <script src="js/views/admin.js" defer></script>
   <script src="js/router.js" defer></script>
@@ -141,6 +145,7 @@
                 <select class="select select--dark" id="route-to" name="to"></select>
               </div>
             </form>
+            <p class="route-board__hint">Not sure what you want to do? <a href="#/job-test">Take a short test</a></p>
             <details class="skill-editor">
               <summary>Edit the skills I already have <span id="skill-count"></span></summary>
               <fieldset>
@@ -174,6 +179,7 @@
             <h3>Apply</h3>
             <p>Every job shows which required skills you already have and which ones you can learn here.</p>
             <a class="text-link" href="#/jobs">See jobs</a>
+            <a class="text-link" href="#/cv">Write your CV</a>
           </li>
         </ol>
       </section>
@@ -489,6 +495,7 @@
       <header class="page-header">
         <h1 id="dashboard-title">My progress</h1>
         <p id="dashboard-intro"></p>
+        <p><a class="text-link" href="#/cv">My CV</a></p>
       </header>
 
       <dl class="stats" id="dashboard-stats"></dl>
@@ -539,7 +546,7 @@
             </form>
             <section class="profile__reset" aria-labelledby="reset-title">
               <h2 id="reset-title">Delete my data</h2>
-              <p>Deleting your progress removes your skills, courses, certificates, bookings and applications. Deleting the account removes that and your login.</p>
+              <p>Deleting your progress removes your skills, courses, certificates, CV, bookings and applications. Deleting the account removes that and your login.</p>
               <div class="practice__chips">
                 <button class="button button--danger" type="button" id="reset-button">Delete my progress</button>
                 <button class="button button--danger" type="button" id="delete-account-button">Delete my account</button>
@@ -553,6 +560,88 @@
     <!-- CERTIFICATE: filled by js/views/certificate.js -->
     <section class="view container" data-view="certificate" aria-label="Certificate" hidden>
       <div id="certificate-content"></div>
+    </section>
+
+    <!-- JOB TEST: questions and the result come from js/views/job-test.js -->
+    <section class="view container" data-view="jobTest" aria-labelledby="job-test-title" hidden>
+      <header class="page-header">
+        <h1 id="job-test-title">Which job suits me?</h1>
+        <p>Eight short questions, about two minutes. There are no wrong answers.</p>
+      </header>
+      <div class="job-test" id="job-test-content"></div>
+    </section>
+
+    <!-- CV: js/views/cv.js fills the lists and the finished page -->
+    <section class="view container" data-view="cv" aria-labelledby="cv-title" hidden>
+      <header class="page-header">
+        <h1 id="cv-title">My CV</h1>
+        <p>Fill in what you want. Your skills and completed courses are added for you. Everything is saved in this browser while you type.</p>
+      </header>
+      <div class="cv-page">
+        <form class="form cv-form" id="cv-form" novalidate>
+          <h2>Contact</h2>
+          <div class="field">
+            <label for="cv-name">Full name</label>
+            <input class="input" type="text" id="cv-name" name="name" maxlength="100" autocomplete="name" aria-describedby="cv-name-error">
+            <p class="field__error" id="cv-name-error"></p>
+          </div>
+          <div class="field">
+            <label for="cv-goal">The work I want</label>
+            <input class="input" type="text" id="cv-goal" name="goal" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="cv-email">Email</label>
+            <input class="input" type="email" id="cv-email" name="email" maxlength="100" autocomplete="email" aria-describedby="cv-email-error">
+            <p class="field__error" id="cv-email-error"></p>
+          </div>
+          <div class="field">
+            <label for="cv-phone">Phone <span class="field__optional">(optional)</span></label>
+            <input class="input" type="tel" id="cv-phone" name="phone" maxlength="30" autocomplete="tel" placeholder="+387 61 123 456" aria-describedby="cv-phone-error">
+            <p class="field__error" id="cv-phone-error"></p>
+          </div>
+          <div class="field">
+            <label for="cv-city">City <span class="field__optional">(optional)</span></label>
+            <input class="input" type="text" id="cv-city" name="city" maxlength="100">
+          </div>
+
+          <h2>About me</h2>
+          <div class="field">
+            <label for="cv-about">Two or three sentences about you</label>
+            <textarea class="input" id="cv-about" name="about" rows="4" maxlength="600" aria-describedby="cv-about-hint"></textarea>
+            <p class="form__hint" id="cv-about-hint">What did you do before, what are you good at, and what are you looking for?</p>
+          </div>
+
+          <h2>Work experience</h2>
+          <p class="form__hint">Start with your last job.</p>
+          <div class="cv-form__list" id="cv-jobs"></div>
+          <div><button class="button button--secondary" type="button" data-add="jobs">Add a job</button></div>
+
+          <h2>Education</h2>
+          <div class="cv-form__list" id="cv-schools"></div>
+          <div><button class="button button--secondary" type="button" data-add="schools">Add education</button></div>
+
+          <fieldset>
+            <legend class="cv-form__legend">Skills</legend>
+            <p class="form__hint">Untick what you do not want on your CV.</p>
+            <div class="cv-form__choices" id="cv-skills"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="cv-form__legend">Completed courses</legend>
+            <div class="cv-form__choices" id="cv-courses"></div>
+          </fieldset>
+
+          <h2>Other</h2>
+          <div class="field">
+            <label for="cv-other">Languages, driving licence and similar, one per line</label>
+            <textarea class="input" id="cv-other" name="other" rows="3" maxlength="600"></textarea>
+          </div>
+
+          <button class="button button--primary button--block" type="submit">Print or save as PDF</button>
+          <p class="form__hint">To get a PDF, choose “Save as PDF” as the printer in the window that opens. The CV is not sent to anyone.</p>
+        </form>
+        <article class="cv" id="cv-preview" aria-label="Preview of your CV"></article>
+      </div>
     </section>
 
     <!-- NOT FOUND -->
@@ -640,6 +729,7 @@
           <textarea class="input" id="application-message" name="message" rows="4" aria-describedby="application-message-error"></textarea>
           <p class="field__error" id="application-message-error"></p>
         </div>
+        <p class="form__hint">Most companies also ask for a CV. <a href="#/cv">Write your CV</a></p>
         <p class="form__hint">Demo version: the application is stored only in this browser. It is not sent to the company.</p>
         <button class="button button--primary button--block" type="submit">Save application</button>
       </form>

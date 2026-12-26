@@ -15,6 +15,8 @@ ReSkill starts from what a person **already knows**. Choose your previous work a
 ## Features
 
 - **Route planner:** suggests skills from a previous occupation, lets the user correct them, and compares them with the skills a new role needs. Every missing skill has a course.
+- **Job test:** for people who do not know what they want. Eight short questions, then the three jobs that fit the answers best, the reasons, and a button that opens the route to that job.
+- **CV builder:** the user types the experience, and the app adds the skills and completed courses. The finished page is visible all the time and can be printed or saved as a PDF.
 - **Accounts:** registration and login with email and password. Every user has separate progress and stays logged in after closing the browser.
 - **Two roles:** a user completes the lessons in order and cannot skip a task. An admin can open everything and manages the accounts: progress, roles, new passwords, reset and delete.
 - **Courses:** 13 free courses with 71 written lessons. The later lessons show how the work is done on the job.
@@ -30,6 +32,10 @@ ReSkill starts from what a person **already knows**. Choose your previous work a
 - **My progress:** statistics, certificates, bookings, applications, profile and data deletion.
 
 ## Screenshots
+
+**The CV builder.** The form is on the left, and the finished page is on the right.
+
+![The CV page with a form and a preview of the CV](docs/images/cv.png)
 
 **A lesson with a task inside the app.** The next lesson opens when the task is done.
 
@@ -74,9 +80,9 @@ The free plan of Google Gemini has a limit on the number of questions. When it i
 
 ## Tests
 
-Open `tests/index.html` in a browser. It runs 39 tests and shows the result of each one. Nothing needs to be installed.
+Open `tests/index.html` in a browser. It runs 48 tests and shows the result of each one. Nothing needs to be installed.
 
-The tests check the rules: the route planner, locked lessons, exams, accounts and roles, support, the spreadsheet formulas, form validation and the course data. They use a temporary storage, so accounts and progress in the browser stay as they are. They do not check how the pages look or an answer from the real AI.
+The tests check the rules: the route planner, the job test, the CV, locked lessons, exams, accounts and roles, support, the spreadsheet formulas, form validation and the course data. They use a temporary storage, so accounts and progress in the browser stay as they are. They do not check how the pages look or an answer from the real AI.
 
 ## Project structure
 
@@ -87,7 +93,7 @@ css/
   components.css        Buttons, forms, cards, tabs, dialogs, navigation
   pages.css             Styles for single pages, and print styles
 js/
-  data/                 Skills, courses, practice, projects, exam questions, mentors, jobs, help
+  data/                 Skills, courses, practice, projects, exam questions, mentors, jobs, job test, help
   utils.js              Small helpers (escaping, search, dates)
   lang/                 Dictionaries: bs.js (Bosnian) and tr.js (Turkish)
   i18n.js               Shows the app in the chosen language
@@ -96,6 +102,7 @@ js/
   assistant.js          The assistant: AI (Google Gemini) or automatic answers
   support.js            Conversations with the assistant and with a person
   progress.js           Rules: lesson order, skills, progress, project checks, exams, job match
+  career.js             Rules: the job test and the CV
   practice/
     formulas.js         The calculator behind the practice spreadsheets
     tools.js            Tools: code, spreadsheet, conversation, sorting, writing...
@@ -118,7 +125,8 @@ There is no server. Everything the user enters is stored in `localStorage`, in t
 
 ## Known limitations
 
-- Bookings and applications are not sent to anyone.
+- Bookings, applications and the CV are not sent to anyone.
+- The job test is a simple comparison of answers, made by us. It is a suggestion, not a professional career assessment.
 - A person can answer support questions only in the same browser, because there is no server.
 - The automatic assistant compares words, so it can miss a question or give an answer that does not fit. AI can also make mistakes. That is why a person is always one click away.
 - The Bosnian and Turkish texts were made with AI and were not reviewed by native speakers.
